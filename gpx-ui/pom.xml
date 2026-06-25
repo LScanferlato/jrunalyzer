@@ -1,0 +1,195 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<artifactId>gpx.ui</artifactId>
+	<packaging>jar</packaging>
+	<name>jrunalyser</name>
+	<url>http://www.projekt-URL.de</url>
+	<description>Applicazione Swing per analizzare attività sportive da file GPX. Basato su https://github.com/pfichtner/jrunalyzer</description>
+
+	<parent>
+		<groupId>com.github.pfichtner.jrunalyser</groupId>
+		<artifactId>parent</artifactId>
+		<version>0.1.0-SNAPSHOT</version>
+	</parent>
+
+	<repositories>
+		<repository>
+			<id>eknet.org</id>
+			<url>https://eknet.org/maven2/</url>
+		</repository>
+	</repositories>
+
+	<dependencies>
+		<dependency>
+			<groupId>com.github.pfichtner.jrunalyser</groupId>
+			<artifactId>gpx.base</artifactId>
+			<version>0.1.0-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>com.ezware.oxbow</groupId>
+			<artifactId>TaskDialog</artifactId>
+			<version>1.0.0</version>
+		</dependency>
+		<dependency>
+			<groupId>org.eknet.swing.task</groupId>
+			<artifactId>swing-tasks</artifactId>
+			<version>1.0.1</version>
+		</dependency>
+
+		<dependency>
+			<groupId>com.github.pfichtner.jrunalyser</groupId>
+			<artifactId>gpx.ui.base</artifactId>
+			<version>0.1.0-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>org.dockingframes</groupId>
+			<artifactId>docking-frames-common</artifactId>
+			<version>1.1.0</version>
+		</dependency>
+
+		<!-- runtime -->
+
+		<dependency>
+			<groupId>com.github.pfichtner.jrunalyser</groupId>
+			<artifactId>gpx.ui.cal</artifactId>
+			<version>0.1.0-SNAPSHOT</version>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>com.github.pfichtner.jrunalyser</groupId>
+			<artifactId>gpx.ui.map</artifactId>
+			<version>0.1.0-SNAPSHOT</version>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>com.github.pfichtner.jrunalyser</groupId>
+			<artifactId>gpx.ui.mapprofile</artifactId>
+			<version>0.1.0-SNAPSHOT</version>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>com.github.pfichtner.jrunalyser</groupId>
+			<artifactId>gpx.ui.trackstats</artifactId>
+			<version>0.1.0-SNAPSHOT</version>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>com.github.pfichtner.jrunalyser</groupId>
+			<artifactId>gpx.ui.overallstats</artifactId>
+			<version>0.1.0-SNAPSHOT</version>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>com.github.pfichtner.jrunalyser</groupId>
+			<artifactId>gpx.ui.tracklist</artifactId>
+			<version>0.1.0-SNAPSHOT</version>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>com.github.pfichtner.jrunalyser</groupId>
+			<artifactId>gpx.ui.trackcompare</artifactId>
+			<version>0.1.0-SNAPSHOT</version>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>com.github.pfichtner.jrunalyser</groupId>
+			<artifactId>gpx.ui.lapinfo</artifactId>
+			<version>0.1.0-SNAPSHOT</version>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-shade-plugin</artifactId>
+				<executions>
+					<execution>
+						<phase>package</phase>
+						<goals>
+							<goal>shade</goal>
+						</goals>
+					</execution>
+				</executions>
+				<configuration>
+					<shadedArtifactAttached>true</shadedArtifactAttached>
+					<shadedClassifierName>shaded</shadedClassifierName>
+					<filters>
+						<filter>
+							<artifact>*:*</artifact>
+							<excludes>
+								<exclude>META-INF/*.SF</exclude>
+								<exclude>META-INF/*.RSA</exclude>
+								<exclude>META-INF/*.INF</exclude>
+							</excludes>
+						</filter>
+					</filters>
+					<transformers>
+						<transformer
+							implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+							<manifestEntries>
+								<Main-Class>com.github.pfichtner.jrunalyser.ui.dock.Dock</Main-Class>
+							</manifestEntries>
+						</transformer>
+						<transformer
+							implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer" />
+					</transformers>
+				</configuration>
+			</plugin>
+
+			<plugin>
+				<groupId>com.akathist.maven.plugins.launch4j</groupId>
+				<artifactId>launch4j-maven-plugin</artifactId>
+				<version>2.5.0</version>
+				<executions>
+					<execution>
+						<id>l4j-gui</id>
+						<phase>package</phase>
+						<goals>
+							<goal>launch4j</goal>
+						</goals>
+						<configuration>
+							<headerType>gui</headerType>
+							<outfile>target/${project.name}.exe</outfile>
+							<jar>target/${project.artifactId}-${project.version}-shaded.jar</jar>
+							<errTitle>Errore</errTitle>
+							<classPath>
+								<mainClass>com.github.pfichtner.jrunalyser.ui.dock.Dock</mainClass>
+							</classPath>
+							<icon>src/main/resources/run.ico</icon>
+							<jre>
+								<minVersion>${java.version}</minVersion>
+								<initialHeapSize>64</initialHeapSize>
+								<maxHeapSize>1024</maxHeapSize>
+							</jre>
+							<versionInfo>
+								<fileVersion>1.0.0.0</fileVersion>
+								<txtFileVersion>1.0.0.0</txtFileVersion>
+								<fileDescription>JRunalyser - Analizzatore GPX</fileDescription>
+								<copyright>Copyright 2012-2024 Peter Fichtner</copyright>
+								<productVersion>1.0.0.0</productVersion>
+								<txtProductVersion>1.0.0.0</txtProductVersion>
+								<productName>${project.name}</productName>
+								<internalName>${project.name}</internalName>
+								<originalFilename>${project.name}.exe</originalFilename>
+							</versionInfo>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+
+		</plugins>
+	</build>
+
+</project>

@@ -1,0 +1,32 @@
+*.class
+
+# Package Files #
+*.jar
+*.war
+*.ear
+
+# Build output
+/target
+/build
+/dist
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.settings/
+.classpath
+.project
+.mtj.tmp/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+/velocity.log
+hs_err_pid*
+
+# Generated sources
+src/main/generated-source/
